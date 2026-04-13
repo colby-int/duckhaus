@@ -1,10 +1,12 @@
-# Duckhaus
+# **duckhaus**
 
-Self-hosted Mixcloud archiver and audio preparation service.
+### self-hosted Mixcloud archiver and audio preparation service
+
+designed to use in conjunction with (but not exclusively for) <a href="https://github.com/colby-int/duckfeed" > duckfeed</a>. 
 
 ## Overview
 
-Duckhaus keeps CPU-heavy and storage-heavy work off the production Duck Feed host. It is responsible for:
+**duckhaus** keeps CPU-heavy and storage-heavy work off the production **duckfeed** host. It is responsible for:
 
 1. **Discovering and downloading** Mixcloud episodes
 2. **Pre-processing audio** into stream-ready MP3s
@@ -12,7 +14,7 @@ Duckhaus keeps CPU-heavy and storage-heavy work off the production Duck Feed hos
 4. **Serving a catalog API** to trusted internal consumers
 5. **Shipping metrics** for monitoring
 
-Duckhaus was built as the upstream archive and preparation layer for Duck Feed, but the worker and API are configurable enough to reuse in similar internal ingest pipelines. Production consumers should treat Duckhaus as a hot cache source, not the only copy of the archive.
+**duckhaus** was built as the upstream archive and preparation layer for **duckfeed**, but the worker and API are configurable enough to reuse in similar internal ingest pipelines. Production consumers should treat **duckhaus** as a hot cache source, not the only copy of the archive.
 
 ## Quick Start
 
@@ -25,7 +27,7 @@ Duckhaus was built as the upstream archive and preparation layer for Duck Feed, 
 
 ## Architecture
 
-Duckhaus consists of two independent processes:
+**duckhaus** consists of two independent processes:
 
 ### API Server (`src/index.ts`)
 
@@ -68,7 +70,7 @@ Both run as separate containers in Docker Compose with identical environment and
 
 ## Title Convention
 
-Duckhaus parses Mixcloud episode titles expecting a specific pipe-delimited format:
+**duckhaus** parses Mixcloud episode titles expecting a specific pipe-delimited format:
 
 ```
 <title> | <presenter> | <dd.mm.yyyy>
@@ -124,7 +126,7 @@ Example: `2026-02-08-pranzo-aap-gnocchi`
 
 ### Preserving State
 
-When rediscovering episodes, Duckhaus preserves all file paths and metadata from previously prepared entries. Only text fields (title, description, artwork) are updated. This ensures that re-scraping Mixcloud cannot break existing prepared files.
+When rediscovering episodes, **duckhaus** preserves all file paths and metadata from previously prepared entries. Only text fields (title, description, artwork) are updated. This ensures that re-scraping Mixcloud cannot break existing prepared files.
 
 ## Key Components
 
@@ -134,7 +136,7 @@ Central configuration - all environment variables. Required:
 - `API_TOKEN` - Bearer token for API authentication
 
 Defaults (can be overridden):
-- `ARCHIVE_ROOT` - Root archive directory (`/var/lib/duckhaus`)
+- `ARCHIVE_ROOT` - Root archive directory (`/var/lib/**duckhaus**`)
 - `CATALOG_PATH` - Catalog JSON path
 - `DOWNLOAD_LIMIT_PER_PASS` - Episodes to process per sync (2)
 - `LOG_LEVEL` - Pino log level (`info`)
@@ -313,7 +315,7 @@ npm run typecheck
 
 ## Operational Constraints
 
-1. Duckhaus is upstream, not the live stream. Production playback should not depend on Duckhaus being available at track change time.
+1. **duckhaus** is upstream, not the live stream. Production playback should not depend on **duckhaus** being available at track change time.
 2. Keep raw downloads and prepared outputs in separate directories.
 3. Never delete prepared files because metadata changed - preserve archive state.
 4. Work is sequential/bounded-concurrency to protect the VM.
@@ -322,7 +324,7 @@ npm run typecheck
 ## Files
 
 ```
-duckhaus/
+**duckhaus**/
 ├── .env.example
 ├── .github/
 │   └── workflows/
