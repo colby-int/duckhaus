@@ -1,0 +1,44 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["node", "dist/src/index.js"]
+    environment:
+      API_TOKEN: ${API_TOKEN}
+      ARCHIVE_ROOT: ${ARCHIVE_ROOT:-/var/lib/duckhaus}
+      CATALOG_PATH: ${CATALOG_PATH:-/var/lib/duckhaus/catalog/catalog.json}
+      DOWNLOAD_LIMIT_PER_PASS: ${DOWNLOAD_LIMIT_PER_PASS:-2}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      MIXCLOUD_SYNC_INTERVAL_MS: ${MIXCLOUD_SYNC_INTERVAL_MS:-3600000}
+      MIXCLOUD_USER_URL: ${MIXCLOUD_USER_URL:-https://www.mixcloud.com/your-account/}
+      PORT: ${PORT:-3010}
+      PREPARED_DIR: ${PREPARED_DIR:-/var/lib/duckhaus/prepared}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:3010}
+      RAW_DIR: ${RAW_DIR:-/var/lib/duckhaus/raw}
+    volumes:
+      - ${HOST_ARCHIVE_ROOT:-./data}:/var/lib/duckhaus
+    ports:
+      - "3010:3010"
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["node", "dist/src/worker.js"]
+    environment:
+      API_TOKEN: ${API_TOKEN}
+      ARCHIVE_ROOT: ${ARCHIVE_ROOT:-/var/lib/duckhaus}
+      CATALOG_PATH: ${CATALOG_PATH:-/var/lib/duckhaus/catalog/catalog.json}
+      DOWNLOAD_LIMIT_PER_PASS: ${DOWNLOAD_LIMIT_PER_PASS:-2}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      MIXCLOUD_SYNC_INTERVAL_MS: ${MIXCLOUD_SYNC_INTERVAL_MS:-3600000}
+      MIXCLOUD_USER_URL: ${MIXCLOUD_USER_URL:-https://www.mixcloud.com/your-account/}
+      PORT: ${PORT:-3010}
+      PREPARED_DIR: ${PREPARED_DIR:-/var/lib/duckhaus/prepared}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:3010}
+      RAW_DIR: ${RAW_DIR:-/var/lib/duckhaus/raw}
+    volumes:
+      - ${HOST_ARCHIVE_ROOT:-./data}:/var/lib/duckhaus
